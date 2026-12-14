@@ -28,6 +28,7 @@ const (
 	OpenVPNNode_Logs_FullMethodName              = "/papiliovpn.openvpn.node.v1.OpenVPNNode/Logs"
 	OpenVPNNode_Revocation_FullMethodName        = "/papiliovpn.openvpn.node.v1.OpenVPNNode/Revocation"
 	OpenVPNNode_ReplaceRevocation_FullMethodName = "/papiliovpn.openvpn.node.v1.OpenVPNNode/ReplaceRevocation"
+	OpenVPNNode_FinalUsage_FullMethodName        = "/papiliovpn.openvpn.node.v1.OpenVPNNode/FinalUsage"
 )
 
 // OpenVPNNodeClient is the client API for OpenVPNNode service.
@@ -43,6 +44,7 @@ type OpenVPNNodeClient interface {
 	Logs(ctx context.Context, in *LogsRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[LogRecord], error)
 	Revocation(ctx context.Context, in *RevocationRequest, opts ...grpc.CallOption) (*RevocationResponse, error)
 	ReplaceRevocation(ctx context.Context, in *ReplaceRevocationRequest, opts ...grpc.CallOption) (*RevocationResponse, error)
+	FinalUsage(ctx context.Context, in *FinalUsageRequest, opts ...grpc.CallOption) (*FinalUsageResponse, error)
 }
 
 type openVPNNodeClient struct {
@@ -152,6 +154,16 @@ func (c *openVPNNodeClient) ReplaceRevocation(ctx context.Context, in *ReplaceRe
 	return out, nil
 }
 
+func (c *openVPNNodeClient) FinalUsage(ctx context.Context, in *FinalUsageRequest, opts ...grpc.CallOption) (*FinalUsageResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(FinalUsageResponse)
+	err := c.cc.Invoke(ctx, OpenVPNNode_FinalUsage_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // OpenVPNNodeServer is the server API for OpenVPNNode service.
 // All implementations must embed UnimplementedOpenVPNNodeServer
 // for forward compatibility.
@@ -165,6 +177,7 @@ type OpenVPNNodeServer interface {
 	Logs(*LogsRequest, grpc.ServerStreamingServer[LogRecord]) error
 	Revocation(context.Context, *RevocationRequest) (*RevocationResponse, error)
 	ReplaceRevocation(context.Context, *ReplaceRevocationRequest) (*RevocationResponse, error)
+	FinalUsage(context.Context, *FinalUsageRequest) (*FinalUsageResponse, error)
 	mustEmbedUnimplementedOpenVPNNodeServer()
 }
 
@@ -201,6 +214,9 @@ func (UnimplementedOpenVPNNodeServer) Revocation(context.Context, *RevocationReq
 }
 func (UnimplementedOpenVPNNodeServer) ReplaceRevocation(context.Context, *ReplaceRevocationRequest) (*RevocationResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ReplaceRevocation not implemented")
+}
+func (UnimplementedOpenVPNNodeServer) FinalUsage(context.Context, *FinalUsageRequest) (*FinalUsageResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method FinalUsage not implemented")
 }
 func (UnimplementedOpenVPNNodeServer) mustEmbedUnimplementedOpenVPNNodeServer() {}
 func (UnimplementedOpenVPNNodeServer) testEmbeddedByValue()                     {}
@@ -378,6 +394,24 @@ func _OpenVPNNode_ReplaceRevocation_Handler(srv interface{}, ctx context.Context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _OpenVPNNode_FinalUsage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(FinalUsageRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OpenVPNNodeServer).FinalUsage(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: OpenVPNNode_FinalUsage_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OpenVPNNodeServer).FinalUsage(ctx, req.(*FinalUsageRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // OpenVPNNode_ServiceDesc is the grpc.ServiceDesc for OpenVPNNode service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -416,6 +450,10 @@ var OpenVPNNode_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ReplaceRevocation",
 			Handler:    _OpenVPNNode_ReplaceRevocation_Handler,
+		},
+		{
+			MethodName: "FinalUsage",
+			Handler:    _OpenVPNNode_FinalUsage_Handler,
 		},
 	},
 	Streams: []grpc.StreamDesc{

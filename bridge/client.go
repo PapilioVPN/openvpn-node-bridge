@@ -25,6 +25,7 @@ type operations interface {
 	OpenLogs(context.Context, string, uint64) (LogStream, error)
 	Revocation(context.Context) (RevocationStatus, error)
 	ReplaceRevocation(context.Context, []byte) (RevocationStatus, error)
+	FinalUsage(context.Context, string, uint64, uint32) (UsagePage, error)
 }
 
 // Client may be reused by multiple goroutines.

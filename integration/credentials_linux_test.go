@@ -58,6 +58,10 @@ func TestNativeCredentials(t *testing.T) {
 		t.Fatalf("credential mode inventory = %+v, %v; verification calls=%d", report, err, calls.Load())
 	}
 	client.stop(t)
+	if row := waitForUsage(t, f, start.Info.ExecutionID); row.Username != "fixture-user" ||
+		row.ReceivedBytes == 0 || row.SentBytes == 0 || row.SessionID != report.Sessions[0].ID {
+		t.Fatalf("final authenticated usage = %+v", row)
+	}
 	if err := httpServer.Close(); err != nil {
 		t.Fatal(err)
 	}

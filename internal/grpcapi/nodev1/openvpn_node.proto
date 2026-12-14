@@ -14,6 +14,7 @@ service OpenVPNNode {
   rpc Logs(LogsRequest) returns (stream LogRecord);
   rpc Revocation(RevocationRequest) returns (RevocationResponse);
   rpc ReplaceRevocation(ReplaceRevocationRequest) returns (RevocationResponse);
+  rpc FinalUsage(FinalUsageRequest) returns (FinalUsageResponse);
 }
 
 message StartRequest {}
@@ -104,4 +105,28 @@ message RevocationResponse {
   string sha256 = 2;
   int64 next_update = 3;
   uint32 revoked_count = 4;
+}
+
+
+message FinalUsageRequest {
+  string execution_id = 1;
+  uint64 after_sequence = 2;
+  uint32 limit = 3;
+}
+
+message FinalUsageEntry {
+  uint64 sequence = 1;
+  uint64 session_id = 2;
+  string common_name = 3;
+  string username = 4;
+  uint64 received_bytes = 5;
+  uint64 sent_bytes = 6;
+  int64 observed_at = 7;
+}
+
+message FinalUsageResponse {
+  string execution_id = 1;
+  repeated FinalUsageEntry entries = 2;
+  uint64 next_sequence = 3;
+  bool has_more = 4;
 }
