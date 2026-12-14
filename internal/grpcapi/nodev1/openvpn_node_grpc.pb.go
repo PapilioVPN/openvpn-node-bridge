@@ -26,6 +26,8 @@ const (
 	OpenVPNNode_ListSessions_FullMethodName      = "/papiliovpn.openvpn.node.v1.OpenVPNNode/ListSessions"
 	OpenVPNNode_DisconnectSession_FullMethodName = "/papiliovpn.openvpn.node.v1.OpenVPNNode/DisconnectSession"
 	OpenVPNNode_Logs_FullMethodName              = "/papiliovpn.openvpn.node.v1.OpenVPNNode/Logs"
+	OpenVPNNode_Revocation_FullMethodName        = "/papiliovpn.openvpn.node.v1.OpenVPNNode/Revocation"
+	OpenVPNNode_ReplaceRevocation_FullMethodName = "/papiliovpn.openvpn.node.v1.OpenVPNNode/ReplaceRevocation"
 )
 
 // OpenVPNNodeClient is the client API for OpenVPNNode service.
@@ -39,6 +41,8 @@ type OpenVPNNodeClient interface {
 	ListSessions(ctx context.Context, in *ListSessionsRequest, opts ...grpc.CallOption) (*ListSessionsResponse, error)
 	DisconnectSession(ctx context.Context, in *DisconnectSessionRequest, opts ...grpc.CallOption) (*DisconnectSessionResponse, error)
 	Logs(ctx context.Context, in *LogsRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[LogRecord], error)
+	Revocation(ctx context.Context, in *RevocationRequest, opts ...grpc.CallOption) (*RevocationResponse, error)
+	ReplaceRevocation(ctx context.Context, in *ReplaceRevocationRequest, opts ...grpc.CallOption) (*RevocationResponse, error)
 }
 
 type openVPNNodeClient struct {
@@ -128,6 +132,26 @@ func (c *openVPNNodeClient) Logs(ctx context.Context, in *LogsRequest, opts ...g
 // This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
 type OpenVPNNode_LogsClient = grpc.ServerStreamingClient[LogRecord]
 
+func (c *openVPNNodeClient) Revocation(ctx context.Context, in *RevocationRequest, opts ...grpc.CallOption) (*RevocationResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RevocationResponse)
+	err := c.cc.Invoke(ctx, OpenVPNNode_Revocation_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *openVPNNodeClient) ReplaceRevocation(ctx context.Context, in *ReplaceRevocationRequest, opts ...grpc.CallOption) (*RevocationResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RevocationResponse)
+	err := c.cc.Invoke(ctx, OpenVPNNode_ReplaceRevocation_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // OpenVPNNodeServer is the server API for OpenVPNNode service.
 // All implementations must embed UnimplementedOpenVPNNodeServer
 // for forward compatibility.
@@ -139,6 +163,8 @@ type OpenVPNNodeServer interface {
 	ListSessions(context.Context, *ListSessionsRequest) (*ListSessionsResponse, error)
 	DisconnectSession(context.Context, *DisconnectSessionRequest) (*DisconnectSessionResponse, error)
 	Logs(*LogsRequest, grpc.ServerStreamingServer[LogRecord]) error
+	Revocation(context.Context, *RevocationRequest) (*RevocationResponse, error)
+	ReplaceRevocation(context.Context, *ReplaceRevocationRequest) (*RevocationResponse, error)
 	mustEmbedUnimplementedOpenVPNNodeServer()
 }
 
@@ -169,6 +195,12 @@ func (UnimplementedOpenVPNNodeServer) DisconnectSession(context.Context, *Discon
 }
 func (UnimplementedOpenVPNNodeServer) Logs(*LogsRequest, grpc.ServerStreamingServer[LogRecord]) error {
 	return status.Error(codes.Unimplemented, "method Logs not implemented")
+}
+func (UnimplementedOpenVPNNodeServer) Revocation(context.Context, *RevocationRequest) (*RevocationResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method Revocation not implemented")
+}
+func (UnimplementedOpenVPNNodeServer) ReplaceRevocation(context.Context, *ReplaceRevocationRequest) (*RevocationResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReplaceRevocation not implemented")
 }
 func (UnimplementedOpenVPNNodeServer) mustEmbedUnimplementedOpenVPNNodeServer() {}
 func (UnimplementedOpenVPNNodeServer) testEmbeddedByValue()                     {}
@@ -310,6 +342,42 @@ func _OpenVPNNode_Logs_Handler(srv interface{}, stream grpc.ServerStream) error 
 // This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
 type OpenVPNNode_LogsServer = grpc.ServerStreamingServer[LogRecord]
 
+func _OpenVPNNode_Revocation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RevocationRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OpenVPNNodeServer).Revocation(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: OpenVPNNode_Revocation_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OpenVPNNodeServer).Revocation(ctx, req.(*RevocationRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _OpenVPNNode_ReplaceRevocation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReplaceRevocationRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OpenVPNNodeServer).ReplaceRevocation(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: OpenVPNNode_ReplaceRevocation_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OpenVPNNodeServer).ReplaceRevocation(ctx, req.(*ReplaceRevocationRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // OpenVPNNode_ServiceDesc is the grpc.ServiceDesc for OpenVPNNode service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -340,6 +408,14 @@ var OpenVPNNode_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "DisconnectSession",
 			Handler:    _OpenVPNNode_DisconnectSession_Handler,
+		},
+		{
+			MethodName: "Revocation",
+			Handler:    _OpenVPNNode_Revocation_Handler,
+		},
+		{
+			MethodName: "ReplaceRevocation",
+			Handler:    _OpenVPNNode_ReplaceRevocation_Handler,
 		},
 	},
 	Streams: []grpc.StreamDesc{

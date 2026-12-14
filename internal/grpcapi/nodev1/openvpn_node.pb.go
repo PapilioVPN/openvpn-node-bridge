@@ -841,6 +841,154 @@ func (x *LogRecord) GetMessage() string {
 	return ""
 }
 
+type RevocationRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RevocationRequest) Reset() {
+	*x = RevocationRequest{}
+	mi := &file_openvpn_node_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RevocationRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RevocationRequest) ProtoMessage() {}
+
+func (x *RevocationRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_openvpn_node_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RevocationRequest.ProtoReflect.Descriptor instead.
+func (*RevocationRequest) Descriptor() ([]byte, []int) {
+	return file_openvpn_node_proto_rawDescGZIP(), []int{15}
+}
+
+type ReplaceRevocationRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	SignedPem     []byte                 `protobuf:"bytes,1,opt,name=signed_pem,json=signedPem,proto3" json:"signed_pem,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReplaceRevocationRequest) Reset() {
+	*x = ReplaceRevocationRequest{}
+	mi := &file_openvpn_node_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReplaceRevocationRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReplaceRevocationRequest) ProtoMessage() {}
+
+func (x *ReplaceRevocationRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_openvpn_node_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReplaceRevocationRequest.ProtoReflect.Descriptor instead.
+func (*ReplaceRevocationRequest) Descriptor() ([]byte, []int) {
+	return file_openvpn_node_proto_rawDescGZIP(), []int{16}
+}
+
+func (x *ReplaceRevocationRequest) GetSignedPem() []byte {
+	if x != nil {
+		return x.SignedPem
+	}
+	return nil
+}
+
+type RevocationResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Number        string                 `protobuf:"bytes,1,opt,name=number,proto3" json:"number,omitempty"`
+	Sha256        string                 `protobuf:"bytes,2,opt,name=sha256,proto3" json:"sha256,omitempty"`
+	NextUpdate    int64                  `protobuf:"varint,3,opt,name=next_update,json=nextUpdate,proto3" json:"next_update,omitempty"`
+	RevokedCount  uint32                 `protobuf:"varint,4,opt,name=revoked_count,json=revokedCount,proto3" json:"revoked_count,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RevocationResponse) Reset() {
+	*x = RevocationResponse{}
+	mi := &file_openvpn_node_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RevocationResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RevocationResponse) ProtoMessage() {}
+
+func (x *RevocationResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_openvpn_node_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RevocationResponse.ProtoReflect.Descriptor instead.
+func (*RevocationResponse) Descriptor() ([]byte, []int) {
+	return file_openvpn_node_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *RevocationResponse) GetNumber() string {
+	if x != nil {
+		return x.Number
+	}
+	return ""
+}
+
+func (x *RevocationResponse) GetSha256() string {
+	if x != nil {
+		return x.Sha256
+	}
+	return ""
+}
+
+func (x *RevocationResponse) GetNextUpdate() int64 {
+	if x != nil {
+		return x.NextUpdate
+	}
+	return 0
+}
+
+func (x *RevocationResponse) GetRevokedCount() uint32 {
+	if x != nil {
+		return x.RevokedCount
+	}
+	return 0
+}
+
 var File_openvpn_node_proto protoreflect.FileDescriptor
 
 const file_openvpn_node_proto_rawDesc = "" +
@@ -903,7 +1051,17 @@ const file_openvpn_node_proto_rawDesc = "" +
 	"\bsequence\x18\x01 \x01(\x04R\bsequence\x12\x12\n" +
 	"\x04time\x18\x02 \x01(\x03R\x04time\x12\x14\n" +
 	"\x05flags\x18\x03 \x01(\tR\x05flags\x12\x18\n" +
-	"\amessage\x18\x04 \x01(\tR\amessage2\xd8\x05\n" +
+	"\amessage\x18\x04 \x01(\tR\amessage\"\x13\n" +
+	"\x11RevocationRequest\"9\n" +
+	"\x18ReplaceRevocationRequest\x12\x1d\n" +
+	"\n" +
+	"signed_pem\x18\x01 \x01(\fR\tsignedPem\"\x8a\x01\n" +
+	"\x12RevocationResponse\x12\x16\n" +
+	"\x06number\x18\x01 \x01(\tR\x06number\x12\x16\n" +
+	"\x06sha256\x18\x02 \x01(\tR\x06sha256\x12\x1f\n" +
+	"\vnext_update\x18\x03 \x01(\x03R\n" +
+	"nextUpdate\x12#\n" +
+	"\rrevoked_count\x18\x04 \x01(\rR\frevokedCount2\xc0\a\n" +
 	"\vOpenVPNNode\x12\\\n" +
 	"\x05Start\x12(.papiliovpn.openvpn.node.v1.StartRequest\x1a).papiliovpn.openvpn.node.v1.StartResponse\x12Y\n" +
 	"\x04Info\x12'.papiliovpn.openvpn.node.v1.InfoRequest\x1a(.papiliovpn.openvpn.node.v1.InfoResponse\x12Y\n" +
@@ -911,7 +1069,10 @@ const file_openvpn_node_proto_rawDesc = "" +
 	"\bValidate\x12+.papiliovpn.openvpn.node.v1.ValidateRequest\x1a,.papiliovpn.openvpn.node.v1.ValidateResponse\x12q\n" +
 	"\fListSessions\x12/.papiliovpn.openvpn.node.v1.ListSessionsRequest\x1a0.papiliovpn.openvpn.node.v1.ListSessionsResponse\x12\x80\x01\n" +
 	"\x11DisconnectSession\x124.papiliovpn.openvpn.node.v1.DisconnectSessionRequest\x1a5.papiliovpn.openvpn.node.v1.DisconnectSessionResponse\x12X\n" +
-	"\x04Logs\x12'.papiliovpn.openvpn.node.v1.LogsRequest\x1a%.papiliovpn.openvpn.node.v1.LogRecord0\x01B<Z:github.com/PapilioVPN/openvpn-node/internal/grpcapi/nodev1b\x06proto3"
+	"\x04Logs\x12'.papiliovpn.openvpn.node.v1.LogsRequest\x1a%.papiliovpn.openvpn.node.v1.LogRecord0\x01\x12k\n" +
+	"\n" +
+	"Revocation\x12-.papiliovpn.openvpn.node.v1.RevocationRequest\x1a..papiliovpn.openvpn.node.v1.RevocationResponse\x12y\n" +
+	"\x11ReplaceRevocation\x124.papiliovpn.openvpn.node.v1.ReplaceRevocationRequest\x1a..papiliovpn.openvpn.node.v1.RevocationResponseB<Z:github.com/PapilioVPN/openvpn-node/internal/grpcapi/nodev1b\x06proto3"
 
 var (
 	file_openvpn_node_proto_rawDescOnce sync.Once
@@ -925,7 +1086,7 @@ func file_openvpn_node_proto_rawDescGZIP() []byte {
 	return file_openvpn_node_proto_rawDescData
 }
 
-var file_openvpn_node_proto_msgTypes = make([]protoimpl.MessageInfo, 15)
+var file_openvpn_node_proto_msgTypes = make([]protoimpl.MessageInfo, 18)
 var file_openvpn_node_proto_goTypes = []any{
 	(*StartRequest)(nil),              // 0: papiliovpn.openvpn.node.v1.StartRequest
 	(*InfoRequest)(nil),               // 1: papiliovpn.openvpn.node.v1.InfoRequest
@@ -942,6 +1103,9 @@ var file_openvpn_node_proto_goTypes = []any{
 	(*DisconnectSessionResponse)(nil), // 12: papiliovpn.openvpn.node.v1.DisconnectSessionResponse
 	(*LogsRequest)(nil),               // 13: papiliovpn.openvpn.node.v1.LogsRequest
 	(*LogRecord)(nil),                 // 14: papiliovpn.openvpn.node.v1.LogRecord
+	(*RevocationRequest)(nil),         // 15: papiliovpn.openvpn.node.v1.RevocationRequest
+	(*ReplaceRevocationRequest)(nil),  // 16: papiliovpn.openvpn.node.v1.ReplaceRevocationRequest
+	(*RevocationResponse)(nil),        // 17: papiliovpn.openvpn.node.v1.RevocationResponse
 }
 var file_openvpn_node_proto_depIdxs = []int32{
 	2,  // 0: papiliovpn.openvpn.node.v1.StartResponse.info:type_name -> papiliovpn.openvpn.node.v1.InfoResponse
@@ -953,15 +1117,19 @@ var file_openvpn_node_proto_depIdxs = []int32{
 	8,  // 6: papiliovpn.openvpn.node.v1.OpenVPNNode.ListSessions:input_type -> papiliovpn.openvpn.node.v1.ListSessionsRequest
 	11, // 7: papiliovpn.openvpn.node.v1.OpenVPNNode.DisconnectSession:input_type -> papiliovpn.openvpn.node.v1.DisconnectSessionRequest
 	13, // 8: papiliovpn.openvpn.node.v1.OpenVPNNode.Logs:input_type -> papiliovpn.openvpn.node.v1.LogsRequest
-	3,  // 9: papiliovpn.openvpn.node.v1.OpenVPNNode.Start:output_type -> papiliovpn.openvpn.node.v1.StartResponse
-	2,  // 10: papiliovpn.openvpn.node.v1.OpenVPNNode.Info:output_type -> papiliovpn.openvpn.node.v1.InfoResponse
-	5,  // 11: papiliovpn.openvpn.node.v1.OpenVPNNode.Stop:output_type -> papiliovpn.openvpn.node.v1.StopResponse
-	7,  // 12: papiliovpn.openvpn.node.v1.OpenVPNNode.Validate:output_type -> papiliovpn.openvpn.node.v1.ValidateResponse
-	10, // 13: papiliovpn.openvpn.node.v1.OpenVPNNode.ListSessions:output_type -> papiliovpn.openvpn.node.v1.ListSessionsResponse
-	12, // 14: papiliovpn.openvpn.node.v1.OpenVPNNode.DisconnectSession:output_type -> papiliovpn.openvpn.node.v1.DisconnectSessionResponse
-	14, // 15: papiliovpn.openvpn.node.v1.OpenVPNNode.Logs:output_type -> papiliovpn.openvpn.node.v1.LogRecord
-	9,  // [9:16] is the sub-list for method output_type
-	2,  // [2:9] is the sub-list for method input_type
+	15, // 9: papiliovpn.openvpn.node.v1.OpenVPNNode.Revocation:input_type -> papiliovpn.openvpn.node.v1.RevocationRequest
+	16, // 10: papiliovpn.openvpn.node.v1.OpenVPNNode.ReplaceRevocation:input_type -> papiliovpn.openvpn.node.v1.ReplaceRevocationRequest
+	3,  // 11: papiliovpn.openvpn.node.v1.OpenVPNNode.Start:output_type -> papiliovpn.openvpn.node.v1.StartResponse
+	2,  // 12: papiliovpn.openvpn.node.v1.OpenVPNNode.Info:output_type -> papiliovpn.openvpn.node.v1.InfoResponse
+	5,  // 13: papiliovpn.openvpn.node.v1.OpenVPNNode.Stop:output_type -> papiliovpn.openvpn.node.v1.StopResponse
+	7,  // 14: papiliovpn.openvpn.node.v1.OpenVPNNode.Validate:output_type -> papiliovpn.openvpn.node.v1.ValidateResponse
+	10, // 15: papiliovpn.openvpn.node.v1.OpenVPNNode.ListSessions:output_type -> papiliovpn.openvpn.node.v1.ListSessionsResponse
+	12, // 16: papiliovpn.openvpn.node.v1.OpenVPNNode.DisconnectSession:output_type -> papiliovpn.openvpn.node.v1.DisconnectSessionResponse
+	14, // 17: papiliovpn.openvpn.node.v1.OpenVPNNode.Logs:output_type -> papiliovpn.openvpn.node.v1.LogRecord
+	17, // 18: papiliovpn.openvpn.node.v1.OpenVPNNode.Revocation:output_type -> papiliovpn.openvpn.node.v1.RevocationResponse
+	17, // 19: papiliovpn.openvpn.node.v1.OpenVPNNode.ReplaceRevocation:output_type -> papiliovpn.openvpn.node.v1.RevocationResponse
+	11, // [11:20] is the sub-list for method output_type
+	2,  // [2:11] is the sub-list for method input_type
 	2,  // [2:2] is the sub-list for extension type_name
 	2,  // [2:2] is the sub-list for extension extendee
 	0,  // [0:2] is the sub-list for field type_name
@@ -979,7 +1147,7 @@ func file_openvpn_node_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_openvpn_node_proto_rawDesc), len(file_openvpn_node_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   15,
+			NumMessages:   18,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

@@ -23,6 +23,8 @@ type operations interface {
 	ListSessions(context.Context, string) (Sessions, error)
 	DisconnectSession(context.Context, string, uint64) (DisconnectResult, error)
 	OpenLogs(context.Context, string, uint64) (LogStream, error)
+	Revocation(context.Context) (RevocationStatus, error)
+	ReplaceRevocation(context.Context, []byte) (RevocationStatus, error)
 }
 
 // Client may be reused by multiple goroutines.

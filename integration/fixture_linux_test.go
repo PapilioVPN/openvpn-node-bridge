@@ -97,10 +97,11 @@ func (f fixture) writeProfile(t *testing.T, config string) {
 	}
 }
 
-func (f fixture) connect(t *testing.T) {
+func (f fixture) connect(t *testing.T) *process {
 	t.Helper()
-	launch(t, f.clientCommand(""))
+	client := launch(t, f.clientCommand(""))
 	f.waitTunnel(t)
+	return client
 }
 
 func (f fixture) clientCommand(credentials string) *exec.Cmd {
