@@ -26,7 +26,7 @@ type fixture struct {
 	node                                    *process
 }
 
-func newFixture(t *testing.T, node, binary, transport, network string) fixture {
+func newFixture(t *testing.T, node, binary, transport, network string, options ...string) fixture {
 	t.Helper()
 	dir, err := os.MkdirTemp("", "pvn-ovpn-it-")
 	if err != nil {
@@ -62,8 +62,9 @@ func newFixture(t *testing.T, node, binary, transport, network string) fixture {
 		"ca ca.crt\ncert server.crt\nkey server.key\ndh none\nverb 3\n", serverProtocol(network), f.port)
 	f.writeProfile(t, f.profile)
 	httpSocket, grpcSocket := filepath.Join(dir, "http.sock"), filepath.Join(dir, "grpc.sock")
-	f.node = launch(t, exec.Command(node, "-openvpn", binary, "-profile", f.filename,
-		"-runtime-dir", dir, "-socket", httpSocket, "-grpc-socket", grpcSocket))
+	args := []string{"-openvpn", binary, "-profile", f.filename, "-runtime-dir", dir,
+		"-socket", httpSocket, "-grpc-socket", grpcSocket}
+	f.node = launch(t, exec.Command(node, append(args, options...)...))
 	wait(t, 4*time.Second, func() bool {
 		_, h := os.Stat(httpSocket)
 		_, g := os.Stat(grpcSocket)
@@ -98,16 +99,30 @@ func (f fixture) writeProfile(t *testing.T, config string) {
 
 func (f fixture) connect(t *testing.T) {
 	t.Helper()
+	launch(t, f.clientCommand(""))
+	f.waitTunnel(t)
+}
+
+func (f fixture) clientCommand(credentials string) *exec.Cmd {
 	proto := f.network
 	if proto == "tcp4" {
 		proto = "tcp4-client"
 	}
-	cmd := exec.Command("nsenter", "-t", strconv.Itoa(f.netPID), "-n", f.binary,
-		"--client", "--dev", "tun-pvn-peer", "--proto", proto, "--remote", "192.0.2.1", strconv.Itoa(f.port),
-		"--disable-dco", "--ca", "ca.crt", "--cert", "client.crt", "--key", "client.key",
-		"--remote-cert-tls", "server", "--verb", "3")
+	args := []string{"-t", strconv.Itoa(f.netPID), "-n", f.binary, "--client", "--dev", "tun-pvn-peer",
+		"--proto", proto, "--remote", "192.0.2.1", strconv.Itoa(f.port), "--disable-dco",
+		"--ca", "ca.crt", "--remote-cert-tls", "server", "--verb", "3"}
+	if credentials == "" {
+		args = append(args, "--cert", "client.crt", "--key", "client.key")
+	} else {
+		args = append(args, "--auth-user-pass", credentials, "--auth-nocache", "--auth-retry", "none")
+	}
+	cmd := exec.Command("nsenter", args...)
 	cmd.Dir = f.dir
-	launch(t, cmd)
+	return cmd
+}
+
+func (f fixture) waitTunnel(t *testing.T) {
+	t.Helper()
 	wait(t, 8*time.Second, func() bool {
 		check := exec.Command("nsenter", "-t", strconv.Itoa(f.netPID), "-n", "ip", "addr", "show", "tun-pvn-peer")
 		out, err := check.Output()
