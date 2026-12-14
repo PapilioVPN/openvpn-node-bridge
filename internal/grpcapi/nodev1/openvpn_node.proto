@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+package papiliovpn.openvpn.node.v1;
+
+option go_package = "github.com/PapilioVPN/openvpn-node/internal/grpcapi/nodev1";
+
+service OpenVPNNode {
+  rpc Start(StartRequest) returns (StartResponse);
+  rpc Info(InfoRequest) returns (InfoResponse);
+  rpc Stop(StopRequest) returns (StopResponse);
+}
+
+message StartRequest {}
+message InfoRequest {}
+
+message InfoResponse {
+  string node_version = 1;
+  bool started = 2;
+  string execution_id = 3;
+  string state = 4;
+  string openvpn_version = 5;
+  string config_sha256 = 6;
+}
+
+message StartResponse {
+  InfoResponse info = 1;
+  bool reused = 2;
+}
+
+message StopRequest {
+  string execution_id = 1;
+}
+
+message StopResponse {
+  bool stopped = 1;
+}
