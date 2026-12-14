@@ -317,6 +317,410 @@ func (x *StopResponse) GetStopped() bool {
 	return false
 }
 
+type ValidateRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ValidateRequest) Reset() {
+	*x = ValidateRequest{}
+	mi := &file_openvpn_node_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ValidateRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ValidateRequest) ProtoMessage() {}
+
+func (x *ValidateRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_openvpn_node_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ValidateRequest.ProtoReflect.Descriptor instead.
+func (*ValidateRequest) Descriptor() ([]byte, []int) {
+	return file_openvpn_node_proto_rawDescGZIP(), []int{6}
+}
+
+type ValidateResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Valid         bool                   `protobuf:"varint,1,opt,name=valid,proto3" json:"valid,omitempty"`
+	Issue         string                 `protobuf:"bytes,2,opt,name=issue,proto3" json:"issue,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ValidateResponse) Reset() {
+	*x = ValidateResponse{}
+	mi := &file_openvpn_node_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ValidateResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ValidateResponse) ProtoMessage() {}
+
+func (x *ValidateResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_openvpn_node_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ValidateResponse.ProtoReflect.Descriptor instead.
+func (*ValidateResponse) Descriptor() ([]byte, []int) {
+	return file_openvpn_node_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *ValidateResponse) GetValid() bool {
+	if x != nil {
+		return x.Valid
+	}
+	return false
+}
+
+func (x *ValidateResponse) GetIssue() string {
+	if x != nil {
+		return x.Issue
+	}
+	return ""
+}
+
+type ListSessionsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ExecutionId   string                 `protobuf:"bytes,1,opt,name=execution_id,json=executionId,proto3" json:"execution_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListSessionsRequest) Reset() {
+	*x = ListSessionsRequest{}
+	mi := &file_openvpn_node_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListSessionsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListSessionsRequest) ProtoMessage() {}
+
+func (x *ListSessionsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_openvpn_node_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListSessionsRequest.ProtoReflect.Descriptor instead.
+func (*ListSessionsRequest) Descriptor() ([]byte, []int) {
+	return file_openvpn_node_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *ListSessionsRequest) GetExecutionId() string {
+	if x != nil {
+		return x.ExecutionId
+	}
+	return ""
+}
+
+type Session struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            uint64                 `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	CommonName    string                 `protobuf:"bytes,2,opt,name=common_name,json=commonName,proto3" json:"common_name,omitempty"`
+	Username      string                 `protobuf:"bytes,3,opt,name=username,proto3" json:"username,omitempty"`
+	RemoteAddress string                 `protobuf:"bytes,4,opt,name=remote_address,json=remoteAddress,proto3" json:"remote_address,omitempty"`
+	TunnelIpv4    string                 `protobuf:"bytes,5,opt,name=tunnel_ipv4,json=tunnelIpv4,proto3" json:"tunnel_ipv4,omitempty"`
+	TunnelIpv6    string                 `protobuf:"bytes,6,opt,name=tunnel_ipv6,json=tunnelIpv6,proto3" json:"tunnel_ipv6,omitempty"`
+	ReceivedBytes uint64                 `protobuf:"varint,7,opt,name=received_bytes,json=receivedBytes,proto3" json:"received_bytes,omitempty"`
+	SentBytes     uint64                 `protobuf:"varint,8,opt,name=sent_bytes,json=sentBytes,proto3" json:"sent_bytes,omitempty"`
+	ConnectedAt   int64                  `protobuf:"varint,9,opt,name=connected_at,json=connectedAt,proto3" json:"connected_at,omitempty"`
+	Cipher        string                 `protobuf:"bytes,10,opt,name=cipher,proto3" json:"cipher,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Session) Reset() {
+	*x = Session{}
+	mi := &file_openvpn_node_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Session) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Session) ProtoMessage() {}
+
+func (x *Session) ProtoReflect() protoreflect.Message {
+	mi := &file_openvpn_node_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Session.ProtoReflect.Descriptor instead.
+func (*Session) Descriptor() ([]byte, []int) {
+	return file_openvpn_node_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *Session) GetId() uint64 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+func (x *Session) GetCommonName() string {
+	if x != nil {
+		return x.CommonName
+	}
+	return ""
+}
+
+func (x *Session) GetUsername() string {
+	if x != nil {
+		return x.Username
+	}
+	return ""
+}
+
+func (x *Session) GetRemoteAddress() string {
+	if x != nil {
+		return x.RemoteAddress
+	}
+	return ""
+}
+
+func (x *Session) GetTunnelIpv4() string {
+	if x != nil {
+		return x.TunnelIpv4
+	}
+	return ""
+}
+
+func (x *Session) GetTunnelIpv6() string {
+	if x != nil {
+		return x.TunnelIpv6
+	}
+	return ""
+}
+
+func (x *Session) GetReceivedBytes() uint64 {
+	if x != nil {
+		return x.ReceivedBytes
+	}
+	return 0
+}
+
+func (x *Session) GetSentBytes() uint64 {
+	if x != nil {
+		return x.SentBytes
+	}
+	return 0
+}
+
+func (x *Session) GetConnectedAt() int64 {
+	if x != nil {
+		return x.ConnectedAt
+	}
+	return 0
+}
+
+func (x *Session) GetCipher() string {
+	if x != nil {
+		return x.Cipher
+	}
+	return ""
+}
+
+type ListSessionsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ExecutionId   string                 `protobuf:"bytes,1,opt,name=execution_id,json=executionId,proto3" json:"execution_id,omitempty"`
+	ObservedAt    int64                  `protobuf:"varint,2,opt,name=observed_at,json=observedAt,proto3" json:"observed_at,omitempty"`
+	Sessions      []*Session             `protobuf:"bytes,3,rep,name=sessions,proto3" json:"sessions,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListSessionsResponse) Reset() {
+	*x = ListSessionsResponse{}
+	mi := &file_openvpn_node_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListSessionsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListSessionsResponse) ProtoMessage() {}
+
+func (x *ListSessionsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_openvpn_node_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListSessionsResponse.ProtoReflect.Descriptor instead.
+func (*ListSessionsResponse) Descriptor() ([]byte, []int) {
+	return file_openvpn_node_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *ListSessionsResponse) GetExecutionId() string {
+	if x != nil {
+		return x.ExecutionId
+	}
+	return ""
+}
+
+func (x *ListSessionsResponse) GetObservedAt() int64 {
+	if x != nil {
+		return x.ObservedAt
+	}
+	return 0
+}
+
+func (x *ListSessionsResponse) GetSessions() []*Session {
+	if x != nil {
+		return x.Sessions
+	}
+	return nil
+}
+
+type DisconnectSessionRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ExecutionId   string                 `protobuf:"bytes,1,opt,name=execution_id,json=executionId,proto3" json:"execution_id,omitempty"`
+	SessionId     *uint64                `protobuf:"varint,2,opt,name=session_id,json=sessionId,proto3,oneof" json:"session_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DisconnectSessionRequest) Reset() {
+	*x = DisconnectSessionRequest{}
+	mi := &file_openvpn_node_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DisconnectSessionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DisconnectSessionRequest) ProtoMessage() {}
+
+func (x *DisconnectSessionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_openvpn_node_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DisconnectSessionRequest.ProtoReflect.Descriptor instead.
+func (*DisconnectSessionRequest) Descriptor() ([]byte, []int) {
+	return file_openvpn_node_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *DisconnectSessionRequest) GetExecutionId() string {
+	if x != nil {
+		return x.ExecutionId
+	}
+	return ""
+}
+
+func (x *DisconnectSessionRequest) GetSessionId() uint64 {
+	if x != nil && x.SessionId != nil {
+		return *x.SessionId
+	}
+	return 0
+}
+
+type DisconnectSessionResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Disconnected  bool                   `protobuf:"varint,1,opt,name=disconnected,proto3" json:"disconnected,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DisconnectSessionResponse) Reset() {
+	*x = DisconnectSessionResponse{}
+	mi := &file_openvpn_node_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DisconnectSessionResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DisconnectSessionResponse) ProtoMessage() {}
+
+func (x *DisconnectSessionResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_openvpn_node_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DisconnectSessionResponse.ProtoReflect.Descriptor instead.
+func (*DisconnectSessionResponse) Descriptor() ([]byte, []int) {
+	return file_openvpn_node_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *DisconnectSessionResponse) GetDisconnected() bool {
+	if x != nil {
+		return x.Disconnected
+	}
+	return false
+}
+
 var File_openvpn_node_proto protoreflect.FileDescriptor
 
 const file_openvpn_node_proto_rawDesc = "" +
@@ -337,11 +741,48 @@ const file_openvpn_node_proto_rawDesc = "" +
 	"\vStopRequest\x12!\n" +
 	"\fexecution_id\x18\x01 \x01(\tR\vexecutionId\"(\n" +
 	"\fStopResponse\x12\x18\n" +
-	"\astopped\x18\x01 \x01(\bR\astopped2\xa1\x02\n" +
+	"\astopped\x18\x01 \x01(\bR\astopped\"\x11\n" +
+	"\x0fValidateRequest\">\n" +
+	"\x10ValidateResponse\x12\x14\n" +
+	"\x05valid\x18\x01 \x01(\bR\x05valid\x12\x14\n" +
+	"\x05issue\x18\x02 \x01(\tR\x05issue\"8\n" +
+	"\x13ListSessionsRequest\x12!\n" +
+	"\fexecution_id\x18\x01 \x01(\tR\vexecutionId\"\xc0\x02\n" +
+	"\aSession\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\x04R\x02id\x12\x1f\n" +
+	"\vcommon_name\x18\x02 \x01(\tR\n" +
+	"commonName\x12\x1a\n" +
+	"\busername\x18\x03 \x01(\tR\busername\x12%\n" +
+	"\x0eremote_address\x18\x04 \x01(\tR\rremoteAddress\x12\x1f\n" +
+	"\vtunnel_ipv4\x18\x05 \x01(\tR\n" +
+	"tunnelIpv4\x12\x1f\n" +
+	"\vtunnel_ipv6\x18\x06 \x01(\tR\n" +
+	"tunnelIpv6\x12%\n" +
+	"\x0ereceived_bytes\x18\a \x01(\x04R\rreceivedBytes\x12\x1d\n" +
+	"\n" +
+	"sent_bytes\x18\b \x01(\x04R\tsentBytes\x12!\n" +
+	"\fconnected_at\x18\t \x01(\x03R\vconnectedAt\x12\x16\n" +
+	"\x06cipher\x18\n" +
+	" \x01(\tR\x06cipher\"\x9b\x01\n" +
+	"\x14ListSessionsResponse\x12!\n" +
+	"\fexecution_id\x18\x01 \x01(\tR\vexecutionId\x12\x1f\n" +
+	"\vobserved_at\x18\x02 \x01(\x03R\n" +
+	"observedAt\x12?\n" +
+	"\bsessions\x18\x03 \x03(\v2#.papiliovpn.openvpn.node.v1.SessionR\bsessions\"p\n" +
+	"\x18DisconnectSessionRequest\x12!\n" +
+	"\fexecution_id\x18\x01 \x01(\tR\vexecutionId\x12\"\n" +
+	"\n" +
+	"session_id\x18\x02 \x01(\x04H\x00R\tsessionId\x88\x01\x01B\r\n" +
+	"\v_session_id\"?\n" +
+	"\x19DisconnectSessionResponse\x12\"\n" +
+	"\fdisconnected\x18\x01 \x01(\bR\fdisconnected2\xfe\x04\n" +
 	"\vOpenVPNNode\x12\\\n" +
 	"\x05Start\x12(.papiliovpn.openvpn.node.v1.StartRequest\x1a).papiliovpn.openvpn.node.v1.StartResponse\x12Y\n" +
 	"\x04Info\x12'.papiliovpn.openvpn.node.v1.InfoRequest\x1a(.papiliovpn.openvpn.node.v1.InfoResponse\x12Y\n" +
-	"\x04Stop\x12'.papiliovpn.openvpn.node.v1.StopRequest\x1a(.papiliovpn.openvpn.node.v1.StopResponseB<Z:github.com/PapilioVPN/openvpn-node/internal/grpcapi/nodev1b\x06proto3"
+	"\x04Stop\x12'.papiliovpn.openvpn.node.v1.StopRequest\x1a(.papiliovpn.openvpn.node.v1.StopResponse\x12e\n" +
+	"\bValidate\x12+.papiliovpn.openvpn.node.v1.ValidateRequest\x1a,.papiliovpn.openvpn.node.v1.ValidateResponse\x12q\n" +
+	"\fListSessions\x12/.papiliovpn.openvpn.node.v1.ListSessionsRequest\x1a0.papiliovpn.openvpn.node.v1.ListSessionsResponse\x12\x80\x01\n" +
+	"\x11DisconnectSession\x124.papiliovpn.openvpn.node.v1.DisconnectSessionRequest\x1a5.papiliovpn.openvpn.node.v1.DisconnectSessionResponseB<Z:github.com/PapilioVPN/openvpn-node/internal/grpcapi/nodev1b\x06proto3"
 
 var (
 	file_openvpn_node_proto_rawDescOnce sync.Once
@@ -355,28 +796,42 @@ func file_openvpn_node_proto_rawDescGZIP() []byte {
 	return file_openvpn_node_proto_rawDescData
 }
 
-var file_openvpn_node_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
+var file_openvpn_node_proto_msgTypes = make([]protoimpl.MessageInfo, 13)
 var file_openvpn_node_proto_goTypes = []any{
-	(*StartRequest)(nil),  // 0: papiliovpn.openvpn.node.v1.StartRequest
-	(*InfoRequest)(nil),   // 1: papiliovpn.openvpn.node.v1.InfoRequest
-	(*InfoResponse)(nil),  // 2: papiliovpn.openvpn.node.v1.InfoResponse
-	(*StartResponse)(nil), // 3: papiliovpn.openvpn.node.v1.StartResponse
-	(*StopRequest)(nil),   // 4: papiliovpn.openvpn.node.v1.StopRequest
-	(*StopResponse)(nil),  // 5: papiliovpn.openvpn.node.v1.StopResponse
+	(*StartRequest)(nil),              // 0: papiliovpn.openvpn.node.v1.StartRequest
+	(*InfoRequest)(nil),               // 1: papiliovpn.openvpn.node.v1.InfoRequest
+	(*InfoResponse)(nil),              // 2: papiliovpn.openvpn.node.v1.InfoResponse
+	(*StartResponse)(nil),             // 3: papiliovpn.openvpn.node.v1.StartResponse
+	(*StopRequest)(nil),               // 4: papiliovpn.openvpn.node.v1.StopRequest
+	(*StopResponse)(nil),              // 5: papiliovpn.openvpn.node.v1.StopResponse
+	(*ValidateRequest)(nil),           // 6: papiliovpn.openvpn.node.v1.ValidateRequest
+	(*ValidateResponse)(nil),          // 7: papiliovpn.openvpn.node.v1.ValidateResponse
+	(*ListSessionsRequest)(nil),       // 8: papiliovpn.openvpn.node.v1.ListSessionsRequest
+	(*Session)(nil),                   // 9: papiliovpn.openvpn.node.v1.Session
+	(*ListSessionsResponse)(nil),      // 10: papiliovpn.openvpn.node.v1.ListSessionsResponse
+	(*DisconnectSessionRequest)(nil),  // 11: papiliovpn.openvpn.node.v1.DisconnectSessionRequest
+	(*DisconnectSessionResponse)(nil), // 12: papiliovpn.openvpn.node.v1.DisconnectSessionResponse
 }
 var file_openvpn_node_proto_depIdxs = []int32{
-	2, // 0: papiliovpn.openvpn.node.v1.StartResponse.info:type_name -> papiliovpn.openvpn.node.v1.InfoResponse
-	0, // 1: papiliovpn.openvpn.node.v1.OpenVPNNode.Start:input_type -> papiliovpn.openvpn.node.v1.StartRequest
-	1, // 2: papiliovpn.openvpn.node.v1.OpenVPNNode.Info:input_type -> papiliovpn.openvpn.node.v1.InfoRequest
-	4, // 3: papiliovpn.openvpn.node.v1.OpenVPNNode.Stop:input_type -> papiliovpn.openvpn.node.v1.StopRequest
-	3, // 4: papiliovpn.openvpn.node.v1.OpenVPNNode.Start:output_type -> papiliovpn.openvpn.node.v1.StartResponse
-	2, // 5: papiliovpn.openvpn.node.v1.OpenVPNNode.Info:output_type -> papiliovpn.openvpn.node.v1.InfoResponse
-	5, // 6: papiliovpn.openvpn.node.v1.OpenVPNNode.Stop:output_type -> papiliovpn.openvpn.node.v1.StopResponse
-	4, // [4:7] is the sub-list for method output_type
-	1, // [1:4] is the sub-list for method input_type
-	1, // [1:1] is the sub-list for extension type_name
-	1, // [1:1] is the sub-list for extension extendee
-	0, // [0:1] is the sub-list for field type_name
+	2,  // 0: papiliovpn.openvpn.node.v1.StartResponse.info:type_name -> papiliovpn.openvpn.node.v1.InfoResponse
+	9,  // 1: papiliovpn.openvpn.node.v1.ListSessionsResponse.sessions:type_name -> papiliovpn.openvpn.node.v1.Session
+	0,  // 2: papiliovpn.openvpn.node.v1.OpenVPNNode.Start:input_type -> papiliovpn.openvpn.node.v1.StartRequest
+	1,  // 3: papiliovpn.openvpn.node.v1.OpenVPNNode.Info:input_type -> papiliovpn.openvpn.node.v1.InfoRequest
+	4,  // 4: papiliovpn.openvpn.node.v1.OpenVPNNode.Stop:input_type -> papiliovpn.openvpn.node.v1.StopRequest
+	6,  // 5: papiliovpn.openvpn.node.v1.OpenVPNNode.Validate:input_type -> papiliovpn.openvpn.node.v1.ValidateRequest
+	8,  // 6: papiliovpn.openvpn.node.v1.OpenVPNNode.ListSessions:input_type -> papiliovpn.openvpn.node.v1.ListSessionsRequest
+	11, // 7: papiliovpn.openvpn.node.v1.OpenVPNNode.DisconnectSession:input_type -> papiliovpn.openvpn.node.v1.DisconnectSessionRequest
+	3,  // 8: papiliovpn.openvpn.node.v1.OpenVPNNode.Start:output_type -> papiliovpn.openvpn.node.v1.StartResponse
+	2,  // 9: papiliovpn.openvpn.node.v1.OpenVPNNode.Info:output_type -> papiliovpn.openvpn.node.v1.InfoResponse
+	5,  // 10: papiliovpn.openvpn.node.v1.OpenVPNNode.Stop:output_type -> papiliovpn.openvpn.node.v1.StopResponse
+	7,  // 11: papiliovpn.openvpn.node.v1.OpenVPNNode.Validate:output_type -> papiliovpn.openvpn.node.v1.ValidateResponse
+	10, // 12: papiliovpn.openvpn.node.v1.OpenVPNNode.ListSessions:output_type -> papiliovpn.openvpn.node.v1.ListSessionsResponse
+	12, // 13: papiliovpn.openvpn.node.v1.OpenVPNNode.DisconnectSession:output_type -> papiliovpn.openvpn.node.v1.DisconnectSessionResponse
+	8,  // [8:14] is the sub-list for method output_type
+	2,  // [2:8] is the sub-list for method input_type
+	2,  // [2:2] is the sub-list for extension type_name
+	2,  // [2:2] is the sub-list for extension extendee
+	0,  // [0:2] is the sub-list for field type_name
 }
 
 func init() { file_openvpn_node_proto_init() }
@@ -384,13 +839,14 @@ func file_openvpn_node_proto_init() {
 	if File_openvpn_node_proto != nil {
 		return
 	}
+	file_openvpn_node_proto_msgTypes[11].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_openvpn_node_proto_rawDesc), len(file_openvpn_node_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   6,
+			NumMessages:   13,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

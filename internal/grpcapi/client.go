@@ -54,7 +54,7 @@ func info(reply *nodev1.InfoResponse) contract.Info {
 
 func operationError(err error) error {
 	switch code := status.Convert(err).Message(); code {
-	case "invalid_profile", "invalid_execution_id", "stale_execution", "deadline_exceeded", "canceled", "closed", "start_failed", "stop_failed", "internal_error":
+	case "not_running", "session_not_found", "snapshot_too_large", "management_failed", "invalid_session_id", "invalid_profile", "invalid_execution_id", "stale_execution", "deadline_exceeded", "canceled", "closed", "start_failed", "stop_failed", "internal_error":
 		return &contract.Error{Code: code}
 	default:
 		return err

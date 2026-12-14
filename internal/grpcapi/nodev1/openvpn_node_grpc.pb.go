@@ -19,9 +19,12 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	OpenVPNNode_Start_FullMethodName = "/papiliovpn.openvpn.node.v1.OpenVPNNode/Start"
-	OpenVPNNode_Info_FullMethodName  = "/papiliovpn.openvpn.node.v1.OpenVPNNode/Info"
-	OpenVPNNode_Stop_FullMethodName  = "/papiliovpn.openvpn.node.v1.OpenVPNNode/Stop"
+	OpenVPNNode_Start_FullMethodName             = "/papiliovpn.openvpn.node.v1.OpenVPNNode/Start"
+	OpenVPNNode_Info_FullMethodName              = "/papiliovpn.openvpn.node.v1.OpenVPNNode/Info"
+	OpenVPNNode_Stop_FullMethodName              = "/papiliovpn.openvpn.node.v1.OpenVPNNode/Stop"
+	OpenVPNNode_Validate_FullMethodName          = "/papiliovpn.openvpn.node.v1.OpenVPNNode/Validate"
+	OpenVPNNode_ListSessions_FullMethodName      = "/papiliovpn.openvpn.node.v1.OpenVPNNode/ListSessions"
+	OpenVPNNode_DisconnectSession_FullMethodName = "/papiliovpn.openvpn.node.v1.OpenVPNNode/DisconnectSession"
 )
 
 // OpenVPNNodeClient is the client API for OpenVPNNode service.
@@ -31,6 +34,9 @@ type OpenVPNNodeClient interface {
 	Start(ctx context.Context, in *StartRequest, opts ...grpc.CallOption) (*StartResponse, error)
 	Info(ctx context.Context, in *InfoRequest, opts ...grpc.CallOption) (*InfoResponse, error)
 	Stop(ctx context.Context, in *StopRequest, opts ...grpc.CallOption) (*StopResponse, error)
+	Validate(ctx context.Context, in *ValidateRequest, opts ...grpc.CallOption) (*ValidateResponse, error)
+	ListSessions(ctx context.Context, in *ListSessionsRequest, opts ...grpc.CallOption) (*ListSessionsResponse, error)
+	DisconnectSession(ctx context.Context, in *DisconnectSessionRequest, opts ...grpc.CallOption) (*DisconnectSessionResponse, error)
 }
 
 type openVPNNodeClient struct {
@@ -71,6 +77,36 @@ func (c *openVPNNodeClient) Stop(ctx context.Context, in *StopRequest, opts ...g
 	return out, nil
 }
 
+func (c *openVPNNodeClient) Validate(ctx context.Context, in *ValidateRequest, opts ...grpc.CallOption) (*ValidateResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ValidateResponse)
+	err := c.cc.Invoke(ctx, OpenVPNNode_Validate_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *openVPNNodeClient) ListSessions(ctx context.Context, in *ListSessionsRequest, opts ...grpc.CallOption) (*ListSessionsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListSessionsResponse)
+	err := c.cc.Invoke(ctx, OpenVPNNode_ListSessions_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *openVPNNodeClient) DisconnectSession(ctx context.Context, in *DisconnectSessionRequest, opts ...grpc.CallOption) (*DisconnectSessionResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DisconnectSessionResponse)
+	err := c.cc.Invoke(ctx, OpenVPNNode_DisconnectSession_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // OpenVPNNodeServer is the server API for OpenVPNNode service.
 // All implementations must embed UnimplementedOpenVPNNodeServer
 // for forward compatibility.
@@ -78,6 +114,9 @@ type OpenVPNNodeServer interface {
 	Start(context.Context, *StartRequest) (*StartResponse, error)
 	Info(context.Context, *InfoRequest) (*InfoResponse, error)
 	Stop(context.Context, *StopRequest) (*StopResponse, error)
+	Validate(context.Context, *ValidateRequest) (*ValidateResponse, error)
+	ListSessions(context.Context, *ListSessionsRequest) (*ListSessionsResponse, error)
+	DisconnectSession(context.Context, *DisconnectSessionRequest) (*DisconnectSessionResponse, error)
 	mustEmbedUnimplementedOpenVPNNodeServer()
 }
 
@@ -96,6 +135,15 @@ func (UnimplementedOpenVPNNodeServer) Info(context.Context, *InfoRequest) (*Info
 }
 func (UnimplementedOpenVPNNodeServer) Stop(context.Context, *StopRequest) (*StopResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method Stop not implemented")
+}
+func (UnimplementedOpenVPNNodeServer) Validate(context.Context, *ValidateRequest) (*ValidateResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method Validate not implemented")
+}
+func (UnimplementedOpenVPNNodeServer) ListSessions(context.Context, *ListSessionsRequest) (*ListSessionsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListSessions not implemented")
+}
+func (UnimplementedOpenVPNNodeServer) DisconnectSession(context.Context, *DisconnectSessionRequest) (*DisconnectSessionResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method DisconnectSession not implemented")
 }
 func (UnimplementedOpenVPNNodeServer) mustEmbedUnimplementedOpenVPNNodeServer() {}
 func (UnimplementedOpenVPNNodeServer) testEmbeddedByValue()                     {}
@@ -172,6 +220,60 @@ func _OpenVPNNode_Stop_Handler(srv interface{}, ctx context.Context, dec func(in
 	return interceptor(ctx, in, info, handler)
 }
 
+func _OpenVPNNode_Validate_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ValidateRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OpenVPNNodeServer).Validate(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: OpenVPNNode_Validate_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OpenVPNNodeServer).Validate(ctx, req.(*ValidateRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _OpenVPNNode_ListSessions_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListSessionsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OpenVPNNodeServer).ListSessions(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: OpenVPNNode_ListSessions_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OpenVPNNodeServer).ListSessions(ctx, req.(*ListSessionsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _OpenVPNNode_DisconnectSession_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DisconnectSessionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OpenVPNNodeServer).DisconnectSession(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: OpenVPNNode_DisconnectSession_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OpenVPNNodeServer).DisconnectSession(ctx, req.(*DisconnectSessionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // OpenVPNNode_ServiceDesc is the grpc.ServiceDesc for OpenVPNNode service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -190,6 +292,18 @@ var OpenVPNNode_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "Stop",
 			Handler:    _OpenVPNNode_Stop_Handler,
+		},
+		{
+			MethodName: "Validate",
+			Handler:    _OpenVPNNode_Validate_Handler,
+		},
+		{
+			MethodName: "ListSessions",
+			Handler:    _OpenVPNNode_ListSessions_Handler,
+		},
+		{
+			MethodName: "DisconnectSession",
+			Handler:    _OpenVPNNode_DisconnectSession_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

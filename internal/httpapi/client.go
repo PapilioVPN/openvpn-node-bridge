@@ -72,7 +72,7 @@ func (c *Client) request(ctx context.Context, method, route string, input, outpu
 		return err
 	}
 	defer resp.Body.Close()
-	decoder := json.NewDecoder(io.LimitReader(resp.Body, 64<<10))
+	decoder := json.NewDecoder(io.LimitReader(resp.Body, 8<<20))
 	if resp.StatusCode != http.StatusOK {
 		var failure contract.Error
 		if err := decoder.Decode(&failure); err == nil && failure.Code != "" {

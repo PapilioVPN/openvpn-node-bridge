@@ -19,6 +19,9 @@ type operations interface {
 	Start(context.Context) (StartResult, error)
 	Info(context.Context) (Info, error)
 	Stop(context.Context, string) (StopResult, error)
+	Validate(context.Context) (Validation, error)
+	ListSessions(context.Context, string) (Sessions, error)
+	DisconnectSession(context.Context, string, uint64) (DisconnectResult, error)
 }
 
 // Client may be reused by multiple goroutines.
