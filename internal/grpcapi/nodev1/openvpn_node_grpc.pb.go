@@ -25,6 +25,7 @@ const (
 	OpenVPNNode_Validate_FullMethodName          = "/papiliovpn.openvpn.node.v1.OpenVPNNode/Validate"
 	OpenVPNNode_ListSessions_FullMethodName      = "/papiliovpn.openvpn.node.v1.OpenVPNNode/ListSessions"
 	OpenVPNNode_DisconnectSession_FullMethodName = "/papiliovpn.openvpn.node.v1.OpenVPNNode/DisconnectSession"
+	OpenVPNNode_Logs_FullMethodName              = "/papiliovpn.openvpn.node.v1.OpenVPNNode/Logs"
 )
 
 // OpenVPNNodeClient is the client API for OpenVPNNode service.
@@ -37,6 +38,7 @@ type OpenVPNNodeClient interface {
 	Validate(ctx context.Context, in *ValidateRequest, opts ...grpc.CallOption) (*ValidateResponse, error)
 	ListSessions(ctx context.Context, in *ListSessionsRequest, opts ...grpc.CallOption) (*ListSessionsResponse, error)
 	DisconnectSession(ctx context.Context, in *DisconnectSessionRequest, opts ...grpc.CallOption) (*DisconnectSessionResponse, error)
+	Logs(ctx context.Context, in *LogsRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[LogRecord], error)
 }
 
 type openVPNNodeClient struct {
@@ -107,6 +109,25 @@ func (c *openVPNNodeClient) DisconnectSession(ctx context.Context, in *Disconnec
 	return out, nil
 }
 
+func (c *openVPNNodeClient) Logs(ctx context.Context, in *LogsRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[LogRecord], error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	stream, err := c.cc.NewStream(ctx, &OpenVPNNode_ServiceDesc.Streams[0], OpenVPNNode_Logs_FullMethodName, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	x := &grpc.GenericClientStream[LogsRequest, LogRecord]{ClientStream: stream}
+	if err := x.ClientStream.SendMsg(in); err != nil {
+		return nil, err
+	}
+	if err := x.ClientStream.CloseSend(); err != nil {
+		return nil, err
+	}
+	return x, nil
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type OpenVPNNode_LogsClient = grpc.ServerStreamingClient[LogRecord]
+
 // OpenVPNNodeServer is the server API for OpenVPNNode service.
 // All implementations must embed UnimplementedOpenVPNNodeServer
 // for forward compatibility.
@@ -117,6 +138,7 @@ type OpenVPNNodeServer interface {
 	Validate(context.Context, *ValidateRequest) (*ValidateResponse, error)
 	ListSessions(context.Context, *ListSessionsRequest) (*ListSessionsResponse, error)
 	DisconnectSession(context.Context, *DisconnectSessionRequest) (*DisconnectSessionResponse, error)
+	Logs(*LogsRequest, grpc.ServerStreamingServer[LogRecord]) error
 	mustEmbedUnimplementedOpenVPNNodeServer()
 }
 
@@ -144,6 +166,9 @@ func (UnimplementedOpenVPNNodeServer) ListSessions(context.Context, *ListSession
 }
 func (UnimplementedOpenVPNNodeServer) DisconnectSession(context.Context, *DisconnectSessionRequest) (*DisconnectSessionResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method DisconnectSession not implemented")
+}
+func (UnimplementedOpenVPNNodeServer) Logs(*LogsRequest, grpc.ServerStreamingServer[LogRecord]) error {
+	return status.Error(codes.Unimplemented, "method Logs not implemented")
 }
 func (UnimplementedOpenVPNNodeServer) mustEmbedUnimplementedOpenVPNNodeServer() {}
 func (UnimplementedOpenVPNNodeServer) testEmbeddedByValue()                     {}
@@ -274,6 +299,17 @@ func _OpenVPNNode_DisconnectSession_Handler(srv interface{}, ctx context.Context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _OpenVPNNode_Logs_Handler(srv interface{}, stream grpc.ServerStream) error {
+	m := new(LogsRequest)
+	if err := stream.RecvMsg(m); err != nil {
+		return err
+	}
+	return srv.(OpenVPNNodeServer).Logs(m, &grpc.GenericServerStream[LogsRequest, LogRecord]{ServerStream: stream})
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type OpenVPNNode_LogsServer = grpc.ServerStreamingServer[LogRecord]
+
 // OpenVPNNode_ServiceDesc is the grpc.ServiceDesc for OpenVPNNode service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -306,6 +342,12 @@ var OpenVPNNode_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _OpenVPNNode_DisconnectSession_Handler,
 		},
 	},
-	Streams:  []grpc.StreamDesc{},
+	Streams: []grpc.StreamDesc{
+		{
+			StreamName:    "Logs",
+			Handler:       _OpenVPNNode_Logs_Handler,
+			ServerStreams: true,
+		},
+	},
 	Metadata: "openvpn_node.proto",
 }
